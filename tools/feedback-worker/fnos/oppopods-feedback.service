@@ -1,0 +1,12 @@
+[Unit]
+Description=Archive OppoPods feedback from private R2
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/oppopods-feedback
+Environment=OPPOPODS_ARCHIVE=%h/.local/share/oppopods-feedback/reports
+EnvironmentFile=%h/.config/oppopods-feedback/r2.env
+ExecStart=%h/.local/share/oppopods-feedback/venv/bin/python %h/.local/share/oppopods-feedback/pull_reports.py
+UMask=0077
+NoNewPrivileges=true
+TimeoutStartSec=3min

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <queries>
+        <package android:name="com.heytap.headset" />
+        <package android:name="com.realme.linkcn" />
+        <package android:name="com.realme.link" />
+        <package android:name="com.android.settings" />
+        <package android:name="com.android.bluetooth" />
+        <package android:name="com.xiaomi.bluetooth" />
+        <package android:name="com.milink.service" />
+    </queries>
+
+    <application
+        android:name=".OppoPodsApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:enableOnBackInvokedCallback="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.OppoPods">
+
+        <meta-data android:name="oppopods.runtime.com.android.bluetooth" android:value="${runtimeBT}" />
+        <meta-data android:name="oppopods.runtime.com.xiaomi.bluetooth" android:value="${runtimeXIAOMI}" />
+        <meta-data android:name="oppopods.runtime.com.milink.service" android:value="${runtimeMILINK}" />
+        <meta-data android:name="oppopods.runtime.com.android.settings" android:value="${runtimeSETTINGS}" />
+
+        <receiver android:name=".runtime.UpgradeReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".runtime.UpgradeJob" android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <activity-alias
+            android:name=".LauncherActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity android:name=".MainActivity"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|mnc|colorMode|density|fontScale|fontWeightAdjustment|keyboard|layoutDirection|locale|mcc|navigation|smallestScreenSize|touchscreen|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PopupActivity"
+            android:theme="@style/Theme.OppoPods.Popup"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="chen.action.oppopods.show_pods_ui" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.popup.ConnectionPopupActivity"
+            android:theme="@style/Theme.OppoPods.ConnectionPopup"
+            android:taskAffinity="moe.chenxy.oppopods.connectionpopup"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:exported="true"
+            android:permission="android.permission.BLUETOOTH_PRIVILEGED" />
+        <receiver
+            android:name=".ui.popup.ConnectionPopupReceiver"
+            android:exported="true"
+            android:permission="android.permission.BLUETOOTH_PRIVILEGED" />
+        <receiver
+            android:name=".artwork.PodArtworkConnectionReceiver"
+            android:exported="true"
+            android:permission="android.permission.BLUETOOTH_PRIVILEGED" />
+        <receiver
+            android:name=".utils.CameraShutterReceiver"
+            android:exported="true"
+            android:permission="android.permission.BLUETOOTH_PRIVILEGED">
+            <intent-filter>
+                <action android:name="chen.action.oppopods.pods_camera_shutter_trigger" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".artwork.PodArtworkDownloadService"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+        <provider
+            android:name=".artwork.PodImageProvider"
+            android:authorities="moe.chenxy.oppopods.podimages"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+        <!-- Set as Xposed Module -->
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+
+        <!-- Set your Xposed Module description -->
+        <meta-data
+            android:name="xposeddescription"
+            android:value="OPPO Earphones Support for Xiaomi HyperOS." />
+
+        <!-- The minimum Xposed version number -->
+        <meta-data
+            android:name="xposedminversion"
+            android:value="101" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposedscope" />
+    </application>
+
+</manifest>

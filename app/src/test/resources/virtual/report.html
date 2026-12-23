@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OppoPods · 虚拟耳机测试</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152a36;--fade:#526877;--line:#e0e7ec;--green:#04745c;--wash:#e4f6ee;--red:#b43b24}
+body{margin:0;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6f8}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,input,select,.box{background:white;border:1px solid var(--line);border-radius:10px}
+button,input,select{padding:8px 11px;min-width:0}
+button:hover,select:hover{background:#f4faf8}
+input{cursor:text}
+:focus-visible{outline:2px solid #109882;outline-offset:1px}
+.wrap{width:min(1340px,95%);margin:auto}
+header{color:white;background:#102c38}
+.top,.line,.row,.title{display:flex;align-items:center;gap:12px}
+.top{height:68px;justify-content:space-between}
+.logo{display:flex;align-items:center;font-size:18px;gap:13px;font-weight:650}
+.logo svg{width:34px;color:#76e5c1}
+.logo em{font:500 14px system-ui;color:#c1d5dc;border-left:1px solid #526976;padding-left:15px}
+.top small{color:#c3d5dc}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+.box{padding:20px;border-radius:15px}
+.grid section{padding:14px 20px}
+.muted,small{color:var(--fade);font-size:13px}
+strong{display:block;font-size:30px;letter-spacing:-1px;font-variant-numeric:tabular-nums;line-height:1.35}
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.content{display:grid;grid-template-columns:308px 1fr;align-items:start;gap:18px;padding-bottom:30px}
+aside.box{padding:14px;position:sticky;top:10px}
+#query{width:100%;padding:10px 12px;background:#f6f8fa}
+.line{justify-content:space-between;flex-wrap:wrap}
+.filter{display:flex;gap:6px;margin:10px 0}
+.filter>*{flex:1;padding:7px;font-size:13px}
+#list{overflow:auto;height:clamp(290px,calc(100vh - 390px),750px);margin-top:8px;scrollbar-width:thin}
+#list button{display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid transparent}
+#list button[aria-pressed=true]{background:#e9f7f3;border-color:#a4ddcc}
+#list button small{display:block;margin-top:2px}
+#list b{float:right;font-size:12px;font-weight:550}
+button#clear{border:none;color:var(--green);padding:2px 5px;font-size:13px}
+article{min-width:0;display:grid;gap:14px}
+h1,h2,p{margin:0}
+h1{font-size:24px;line-height:1.35;overflow-wrap:anywhere}
+h2{font-size:16px;font-weight:650}
+.title{margin-bottom:12px;justify-content:space-between}
+.chip{font-size:12px;font-weight:600;border-radius:7px;padding:5px 10px;color:var(--green);background:var(--wash)}
+.chip.bad{color:var(--red);background:#feefea}
+.meta{margin-top:7px}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.checks div{padding:9px 12px;border-radius:8px;background:#f6f8fa}
+.checks span{font-size:12px;float:right;line-height:22px}
+.checks p{font-size:13px;overflow-wrap:anywhere}
+select#version{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#1c544d}
+.fw,.caps{display:grid;grid-template-columns:repeat(3,1fr);column-gap:22px;margin:12px 0 0}
+.row{justify-content:space-between;padding:9px 0;border-top:1px solid #edf1f4;font-size:13px;gap:5px}
+.row span:last-child{text-align:right;font-weight:550;overflow-wrap:anywhere}
+.note{font-size:12px;color:var(--fade);margin-top:10px}
+.empty{padding:20px 5px;color:var(--fade)}
+code{font-family:Consolas,monospace}
+@media(max-width:1030px){.checks,.fw,.caps{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:265px 1fr}.grid section{padding:12px}}
+@media(max-width:760px){.content{display:block}aside.box{position:static;margin-bottom:12px}#list{height:153px}.grid{gap:5px;margin:10px 0}.grid section{padding:8px 4px;text-align:center;border-radius:9px}.grid small{font-size:11px}strong{font-size:20px}.top small,.top .logo em{display:none}.box{padding:14px}.title{flex-wrap:wrap;gap:5px}h1{font-size:19px}.checks{gap:5px}.checks div{padding:6px;font-size:12px}.checks span{line-height:18px}.fw,.caps{column-gap:12px}.row{font-size:12px}.top{height:54px}}
+.engine{background:#f4faf8;padding:14px 16px;border-radius:10px;margin-top:14px;overflow-wrap:anywhere}
+.engine .line{gap:6px}.engine h2{font-size:15px}.engine .muted{margin:5px 0}
+.routes{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.routes span{background:white;border:1px solid #d9e9e4;border-radius:7px;font-size:12px;padding:3px 7px}
+.routes .generated{color:#835211;background:#fff8e6;border-color:#f2e6cb}
+.engine code{overflow-wrap:anywhere;font-size:12px}
+@media(max-width:450px){.engine{padding:10px}.checks div{padding:6px 4px}.checks span{font-size:11px}}
+</style>
+<header><div class="wrap top"><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 18v4m8-12v20m8-26v32m8-24v16m8-11v6"/></svg>OppoPods <em>虚拟耳机测试</em></div><div><small>模拟数据　/　不含真机验收　　</small><a style="color:#8ae9c8;text-decoration:none" href="replay.html">握手回放</a>　<a style="color:#8ae9c8;text-decoration:none" href="controls.html">控制回放</a></div></div></header>
+<main class="wrap">
+<div id="stats" class="grid"></div>
+<div class="content">
+<aside class="box">
+<input type="search" aria-label="搜索型号或产品编号" id="query" placeholder="搜索型号或产品编号">
+<div class="filter"><select id="brand" aria-label="品牌"><option value="">全部品牌</option></select>
+<select id="filter" aria-label="筛选条件"><option value="all">全部结果</option><option value="fail">仅失败</option><option value="spp">模拟 SPP</option><option value="real">有本机实录</option><option value="derived">跨型号模拟</option><option value="sample">用过写入模板</option><option value="onlyConfig">仅配置写入</option><option value="review">原 29 项复核</option><option value="filled">已补写入测试</option><option value="wind">抗风噪</option><option value="linkBass">realme 动态音效</option><option value="linkProfiles">realme Link 直控适配</option><option value="linkOnly">仅外部功能入口</option><option value="unresolved">缺少写入依据</option><option value="legacy">1107 服务</option><option value="noWrite">无写入路径</option><option value="remap">降噪位不同</option><option value="base">未声明 SPP</option><option value="official">匹配欢律</option><option value="local">仅本地资料</option><option value="gated">有固件门槛</option><option value="tracking">头部追踪</option><option value="dual">双设备</option></select></div>
+<div class="line"><small id="count"></small><button id="clear">重置</button></div>
+<nav id="list" aria-label="型号列表"></nav>
+</aside>
+<article id="detail"></article>
+</div></main>
+<script id="report" type="application/json">{{RESULTS}}</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('report').textContent), models=data.models;
+const text=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const failures=models.filter(m=>!m.ok).length;
+const total=f=>models.reduce((s,m)=>s+f(m),0);
+$('stats').innerHTML=[['产品编号',models.length],['模拟通过',models.length-failures,'good'],['失败',failures,failures?'bad':''],['SPP 会话',total(m=>m.requests?1:0)],['固件场景',total(m=>m.versions.length)]].map(([k,v,c])=>'<section class="box"><small>'+k+'</small><strong class="'+(c||'')+'">'+v+'</strong></section>').join('');
+for(const b of new Set(models.map(m=>m.brand).filter(Boolean))) $('brand').add(new Option(b==='oppo'?'OPPO':b,b));
+const filters={all:m=>true,fail:m=>!m.ok,spp:m=>m.spp,real:m=>m.engine?.recorded,derived:m=>m.engine&&!m.engine.recorded,sample:m=>m.engine?.sampleWrites>0,onlyConfig:m=>m.engine&&!m.engine.sampleWrites&&m.engine.generatedWrites>0,review:m=>m.reviewed29,filled:m=>m.reviewed29&&m.engine?.routes.length,wind:m=>m.switches?.includes(26),linkBass:m=>m.engine?.routes.some(s=>s.includes('041B')),linkProfiles:m=>m.engine?.linkProfile,linkOnly:m=>m.engine?.realmeLink&&!m.engine.routes.length,unresolved:m=>m.engine&&!m.engine.realmeLink&&!m.engine.routes.length,legacy:m=>m.service==="1107",noWrite:m=>m.engine&&!m.engine.routes.length,remap:m=>m.engine?.routes.some(s=>s.startsWith('X3 格式')),base:m=>m.spp===false,official:m=>m.official,local:m=>m.official===false,gated:m=>m.versions.length>4,tracking:m=>m.columns?.[8]==='含头部追踪',dual:m=>m.columns?.[18]==='支持'};
+let selected=models.find(m=>!m.ok)||models.find(m=>m.id==='06E010')||models[0];
+function renderList(){
+ const q=$('query').value.toLowerCase().trim().replace(/^0x/,'');
+ const rows=models.filter(m=>(!$('brand').value||m.brand===$('brand').value)&&filters[$('filter').value](m)&&(m.name+' '+m.id).toLowerCase().includes(q));
+ $('count').textContent=rows.length+' / '+models.length+' 个编号';
+ if(!rows.includes(selected))selected=rows[0];
+ $('list').replaceChildren();
+ if(!rows.length)$('list').innerHTML='<p class="empty">没有符合条件的型号</p>';
+ for(const m of rows){
+ const btn=document.createElement('button');
+ btn.setAttribute('aria-pressed',String(m===selected));
+ btn.innerHTML='<b class="'+(m.ok?'good':'bad')+'">'+(m.ok?'通过':'失败')+'</b>'+text(m.name)+'<small><code>'+text(m.id)+'</code>　'+(m.engine?.recorded?'有本机实录':m.spp?'跨型号模拟':'基础检查')+'</small>';
+ btn.onclick=()=>{selected=m;for(const el of $('list').children)el.setAttribute('aria-pressed',String(el===btn));detail()};
+ $('list').append(btn)
+ }
+ $('list').scrollTop=0;
+ const active=$('list').querySelector('[aria-pressed=true]');
+ if(active)$('list').scrollTop=active.offsetTop-$('list').offsetTop;
+ detail()
+}
+function row(k,v,style=''){
+ return '<div class="row"><span>'+text(k)+'</span><span class="'+style+'">'+text(v)+'</span></div>'
+}
+function showVersion(){
+ const v=selected.versions[$('version').selectedIndex];if(!v)return;
+ $('fw').innerHTML=row('EQ 预设编号',v.eq.join(' · ')||'无')+[['个性化降噪',v.personal],['设备列表',v.list],['连接与断开',v.manage],['优先设备',v.priority],['取消配对',v.unpair]].map(([k,ok])=>row(k,ok?'可用':'隐藏',ok?'good':'muted')).join('');
+}
+function engineInfo(m){
+ const e=m.engine;if(!e)return '';
+ const name=e.handshake==='067410'?'X3':'Clip2';
+ const commands={'0400':'查找','0401':e.linkProfile?'按键和手势':'双击','0403/08':'自动接听','0403/09':'通透人声增强','0403/1A':'抗风噪','0403/26':'查找手机开关','0404/02':'降噪模式循环','0407':'音量增强','041B':'动态低音','041B/01':'动态音效 · 低频','041B/02':'动态音效 · 中频','041B/03':'动态音效 · 高频','0403/0D':'快门开关','0403/04':'佩戴','0403/06':'低延迟','0403/28':'游戏','0403/11':'双设备','0403/18':'Hi-Res','0403/1B':'空间音效','0406':'EQ','0418':'自定义 EQ','0404':'降噪','0422':'空间音频'};
+ const routes=e.routes.map(s=>'<span class="'+(s.startsWith('配置')?'generated':'')+'">'+text(s)+' '+text(commands[s.split(' · ')[1]]||'')+'</span>').join('');
+ const noise=e.noiseBits.slice(0,3);
+ return '<div class="engine"><div class="line"><h2>协议模拟 · '+name+' 握手模板</h2><small>'+(e.recorded?'另有本型号实录':'按本型号配置推演')+'</small></div>'+
+ '<p class="muted">RFCOMM '+text(m.service)+'　'+(m.reviewed29?'原 29 项复核　':'')+(e.linkProfile?'realme Link 直控适配（模拟）　':e.realmeLink?'可跳转 realme Link　':'')+(e.doubleTap.length?'双击功能码 '+text(e.doubleTap.join(' / ')):'')+'</p>'+
+ '<p class="muted">模板写入 '+e.sampleWrites+' 次　配置写入 '+e.generatedWrites+' 次　拒绝 '+e.denied+' 次　推送 '+e.pushes+' 次</p>'+
+ (routes?'<div class="routes">'+routes+'</div>':'<p class="muted">未确认模块内写入，已测握手、查询和拒绝。'+(e.realmeLink?'更多功能需通过外部应用打开。':'')+'</p>')+
+ '<p class="muted">'+(e.recorded?'实录位图':'模拟位图')+' <code>'+text(e.bitmap)+'</code>'+(noise[0]>=0?'　关闭 / 降噪 / 通透位　'+noise.join(' / '):'')+'</p>'+
+ '<p class="note">X3、Clip2 提供应答格式。标为“配置”的命令没有对应写入实录。查找、按键和快门仅做离线模拟。拒绝次数含故意发送的无效请求。</p></div>'
+}
+function detail(){
+ const m=selected;
+ if(!m){$('detail').innerHTML='<div class="box">请更改筛选条件或重置搜索。</div>';return}
+ const cols=m.columns||[], n=m.versions.length;
+ const result=data.steps.map(k=>{
+ const v=m.checks[k],pass=v==='通过';
+ return '<div><span class="'+(pass?'good':v?'bad':'muted')+'">'+(pass?'✓ 通过':v?'失败':m.ok?'不适用':'未执行')+'</span>'+text(k)+(v&&!pass?'<p class="bad">'+text(v)+'</p>':'')+'</div>'
+ }).join('');
+ $('detail').innerHTML='<section class="box"><div class="line"><h1>'+text(m.name)+'</h1><span class="chip '+(m.ok?'':'bad')+'">'+(m.ok?'模拟通过':'检查失败')+'</span></div>'+
+ '<p class="meta muted">产品编号 <code>'+text(m.id)+'</code>　'+text(cols[2]||'配置缺失')+'　虚拟请求 '+(m.requests||0)+' 次　配色编号 '+text((m.colors||[]).join(' / ')||'—')+'</p>'+
+ '<div class="checks">'+result+'</div>'+engineInfo(m)+'<p class="note">'+(m.spp?'通过内存通道测试 OPOv1 收发。':'未声明 SPP，跳过控制会话。')+(m.case?'':'此类设备跳过盒盖场景。')+' 模拟结果仅验证软件逻辑，不代表实际耳机、系统界面或音质表现。</p></section>'+
+ (n?'<section class="box"><div class="title"><h2>固件模拟　<small>'+n+' 组</small></h2><label>左耳 / 右耳 / 盒　<select id="version"></select></label></div><div class="fw" id="fw"></div><p class="note">选择已跑过的版本组合查看结果。? 表示耳机版本未知，999 是测试上界。按较低的耳机版本筛选，忽略盒版本。</p></section>':'')+
+ (cols.length?'<section class="box"><div class="line"><h2>机型能力</h2><small>配置上限 · 不含固件和实时回读限制</small></div><div class="caps">'+cols.map((v,i)=>i<3?'':row(data.labels[i].replace('（另需声明和回读）',''),v,v==='—'?'muted':v==='支持'?'good':'')).join('')+'</div><p class="note">智能音量还需协议声明和有效回读。配色含默认值，未检查云端图片。SPP 为串口控制通道。</p></section>':'');
+ if(n){m.versions.forEach((v,i)=>$('version').add(new Option(v.version,i)));$('version').selectedIndex=n-1;$('version').onchange=showVersion;showVersion()}
+}
+$('query').oninput=$('brand').onchange=$('filter').onchange=renderList;
+$('clear').onclick=()=>{$('query').value=$('brand').value='';$('filter').value='all';renderList()};
+renderList();
+</script></html>

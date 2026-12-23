@@ -1,0 +1,16 @@
+{
+  "name": "oppopods-feedback",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-23",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "feedback.rivet.xin", "custom_domain": true }
+  ],
+  "r2_buckets": [
+    { "binding": "REPORTS", "bucket_name": "oppopods-feedback" }
+  ],
+  "ratelimits": [
+    { "name": "UPLOAD_LIMIT", "namespace_id": "242029", "simple": { "limit": 6, "period": 60 } }
+  ]
+}

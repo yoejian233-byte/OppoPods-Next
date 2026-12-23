@@ -1,0 +1,1317 @@
+{
+  "generatedAt": "2026-12-14T03:40:44Z",
+  "totalModels": 84,
+  "modelsWithFetch14": 24,
+  "models": [
+    {
+      "productId": "06EC10",
+      "name": "OPPO Enco X4",
+      "aliases": [
+        "OPPO Enco Bohr"
+      ],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "067410",
+      "name": "OPPO Enco X3",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "063C10",
+      "name": "OPPO Enco X2",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "061410",
+      "name": "OPPO Enco X",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "productId": "06E010",
+      "name": "OPPO Enco Clip2",
+      "aliases": [
+        "OPPO Enco Nobel"
+      ],
+      "brand": "oppo",
+      "type": "O1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "productId": "06B810",
+      "name": "OPPO Enco Clip",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "O1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "06BC10",
+      "name": "OPPO Enco X3s",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "066810",
+      "name": "OPPO Enco X3i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068C10",
+      "name": "OPPO Enco Free4",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        4
+      ],
+      "fetch14Colors": [
+        1,
+        4
+      ]
+    },
+    {
+      "productId": "06C010",
+      "name": "OPPO Enco Free4（丹拿版）",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        3
+      ],
+      "fetch14Colors": [
+        3
+      ]
+    },
+    {
+      "productId": "066010",
+      "name": "OPPO Enco Free3",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062010",
+      "name": "OPPO Enco Free2",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "064010",
+      "name": "OPPO Enco Free2i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1
+      ],
+      "fetch14Colors": [
+        1
+      ]
+    },
+    {
+      "productId": "060410",
+      "name": "OPPO Enco Free",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 0,
+      "defaultColorSource": "whitelist",
+      "availableColors": [
+        0
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06C410",
+      "name": "OPPO Enco Air5 Pro",
+      "aliases": [
+        "OPPO Enco Einstein 1",
+        "OPPO Enco Einstein 3"
+      ],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "06C810",
+      "name": "OPPO Enco Air5s",
+      "aliases": [
+        "OPPO Enco Laplace 1",
+        "OPPO Enco Laplace 2"
+      ],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "06E810",
+      "name": "OPPO Enco Air5s（星光版）",
+      "aliases": [
+        "OPPO Enco Laplace 3"
+      ],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        3
+      ],
+      "fetch14Colors": [
+        3
+      ]
+    },
+    {
+      "productId": "06D810",
+      "name": "OPPO Enco Air5",
+      "aliases": [
+        "OPPO Enco ohm DO",
+        "OPPO Enco ohm EX",
+        "OPPO Enco ohm"
+      ],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "067C10",
+      "name": "OPPO Enco Air4 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06F010",
+      "name": "OPPO Enco Air4s",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06B050",
+      "name": "OPPO Enco Air4（新声版）",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "069010",
+      "name": "OPPO Enco Air4",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065C10",
+      "name": "OPPO Enco Air3 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "064C10",
+      "name": "OPPO Enco Air3",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "067010",
+      "name": "OPPO Enco Air3i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 6,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        6,
+        7
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "067810",
+      "name": "OPPO Enco Air3s",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "063810",
+      "name": "OPPO Enco Air2 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "066C10",
+      "name": "OPPO Enco Air2（新声版）",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 6,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        6,
+        7
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "063410",
+      "name": "OPPO Enco Air2",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "069850",
+      "name": "OPPO Enco Air4i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068810",
+      "name": "OPPO Enco Air 3i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 4,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        4,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "064410",
+      "name": "OPPO Enco Air2i",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "061810",
+      "name": "OPPO Enco Air",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062810",
+      "name": "OPPO Enco Air Lite",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06B450",
+      "name": "OPPO Enco R5",
+      "aliases": [
+        "OPPO Enco xiapu OF"
+      ],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06AC50",
+      "name": "OPPO Enco R4",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 4,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "069C10",
+      "name": "OPPO Enco R3 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 4,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068410",
+      "name": "OPPO Enco R3",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 6,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        6
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065010",
+      "name": "OPPO Enco R Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065810",
+      "name": "OPPO Enco R2",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "063010",
+      "name": "OPPO Enco R",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "060C10",
+      "name": "OPPO Enco W51",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "060810",
+      "name": "OPPO Enco W31",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 0,
+      "defaultColorSource": "whitelist",
+      "availableColors": [
+        0
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "061C10",
+      "name": "OPPO Enco Play",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06F450",
+      "name": "OPPO Enco Buds3s",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        6
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06A010",
+      "name": "OPPO Enco Buds3 Pro+",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06A850",
+      "name": "OPPO Enco Buds3 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068010",
+      "name": "OPPO Enco Buds2 Pro",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        3,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06A450",
+      "name": "OPPO Enco Buds3",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "064810",
+      "name": "OPPO Enco Buds2",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062410",
+      "name": "OPPO Enco Buds",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "050C10",
+      "name": "OPPO Enco M33",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "N",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "050410",
+      "name": "OPPO Enco M31",
+      "aliases": [],
+      "brand": "oppo",
+      "type": "N",
+      "defaultColor": 0,
+      "defaultColorSource": "whitelist",
+      "availableColors": [
+        0
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "067814",
+      "name": "OnePlus Buds Pro 4",
+      "aliases": [
+        "OnePlus Buds Bohr"
+      ],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        3
+      ]
+    },
+    {
+      "productId": "064014",
+      "name": "OnePlus Buds Pro 3",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "06E410",
+      "name": "OnePlus Buds Clip",
+      "aliases": [
+        "OnePlus Open Nobel"
+      ],
+      "brand": "OnePlus",
+      "type": "O1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065C14",
+      "name": "OnePlus Open Buds",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "O1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "062014",
+      "name": "OnePlus Buds Pro 2",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "063414",
+      "name": "OnePlus Buds Pro 2R",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "063014",
+      "name": "OnePlus Buds Pro 2（轻享版）",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "060C14",
+      "name": "OnePlus Buds Pro",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "065414",
+      "name": "OnePlus Buds 4",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        2,
+        5
+      ],
+      "fetch14Colors": [
+        2,
+        5
+      ]
+    },
+    {
+      "productId": "063C14",
+      "name": "OnePlus Buds 3",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "productId": "066414",
+      "name": "OnePlus Buds Ace 3",
+      "aliases": [
+        "OnePlus Nord Buds Einstein 1"
+      ],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "064C14",
+      "name": "OnePlus Buds Ace 2",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "061014",
+      "name": "OnePlus Buds Z2",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        1,
+        2
+      ]
+    },
+    {
+      "productId": "060814",
+      "name": "OnePlus Buds Z",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068814",
+      "name": "OnePlus Buds Z",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062814",
+      "name": "OnePlus Buds Ace",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "066814",
+      "name": "OnePlus Nord Buds 4 Pro",
+      "aliases": [
+        "OnePlus Nord Buds Einstein 2"
+      ],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_fetch14",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": [
+        2,
+        3
+      ]
+    },
+    {
+      "productId": "067014",
+      "name": "OnePlus Nord Buds 4",
+      "aliases": [
+        "OnePlus Nord Buds ohm EX"
+      ],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "064414",
+      "name": "OnePlus Nord Buds 3 Pro",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065014",
+      "name": "OnePlus Nord Buds 3",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062414",
+      "name": "OnePlus Nord Buds 2",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "066054",
+      "name": "OnePlus Buds 3V",
+      "aliases": [
+        "OnePlus Nord Curie DO"
+      ],
+      "brand": "OnePlus",
+      "type": "T2",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        6
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "064814",
+      "name": "OnePlus Buds V",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T2",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        3,
+        4,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "061414",
+      "name": "OnePlus Buds N",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "065854",
+      "name": "OnePlus Nord Buds 3r",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T2",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        5,
+        6
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "062C14",
+      "name": "OnePlus Nord Buds 2r",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T2",
+      "defaultColor": 3,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        3,
+        4,
+        5
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "061C14",
+      "name": "OnePlus Nord Buds CE",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T2",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "060414",
+      "name": "OnePlus Buds",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "068414",
+      "name": "OnePlus Buds",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "T1",
+      "defaultColor": 1,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        1,
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "051014",
+      "name": "OnePlus Bullets Wireless Z3",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "N",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3,
+        4
+      ],
+      "fetch14Colors": []
+    },
+    {
+      "productId": "050C14",
+      "name": "OnePlus BulletsWireless Z2 ANC",
+      "aliases": [],
+      "brand": "OnePlus",
+      "type": "N",
+      "defaultColor": 2,
+      "defaultColorSource": "lowest_control",
+      "availableColors": [
+        2,
+        3
+      ],
+      "fetch14Colors": []
+    }
+  ]
+}

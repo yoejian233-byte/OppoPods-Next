@@ -1,0 +1,36 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Ignore tmp file for yuki hook api
+assets/xposed_init
+resources/META-INF/yukihookapi_init
+opencode.json
+/.idea
+/.qoder
+/.workbuddy
+
+# Keep Android signing material and private release diagnostics out of Git.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.dpapi
+keystore.properties
+signing.properties
+/outputs/
+/AGENTS.md
+**/build/
+**/__pycache__/

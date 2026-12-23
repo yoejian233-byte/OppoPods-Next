@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OppoPods · 真实协议回放</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152a36;--fade:#526877;--line:#e0e7ec;--green:#04745c;--wash:#e4f6ee;--red:#b43b24}
+body{margin:0;color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#f3f6f8}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button,input,select,.box{background:white;border:1px solid var(--line);border-radius:10px}
+button,input,select{padding:8px 11px;min-width:0}
+button:hover,select:hover{background:#f4faf8}
+input{cursor:text}
+:focus-visible{outline:2px solid #109882;outline-offset:1px}
+.wrap{width:min(1340px,95%);margin:auto}
+header{color:white;background:#102c38}
+.top,.line,.row,.title{display:flex;align-items:center;gap:12px}
+.top{height:68px;justify-content:space-between}
+.logo{display:flex;align-items:center;font-size:18px;gap:13px;font-weight:650}
+.logo svg{width:34px;color:#76e5c1}
+
+.logo em{font:normal 15px system-ui;color:#cfdee2;border-left:1px solid #567781;padding-left:13px}
+a{color:#95f0d4;text-decoration:none}
+main{padding:24px 0}
+.row{flex-wrap:wrap}.top{justify-content:space-between}
+#tabs{display:flex;gap:10px;flex-wrap:wrap}
+#tabs button{flex:1;text-align:left;padding:14px 20px;min-width:235px;font-size:16px;font-weight:650}
+#tabs small{display:block;font-size:13px;font-weight:400;margin-top:4px}
+button[aria-pressed=true]{border-color:#13886f;background:var(--wash);color:#075944}
+.controls{margin:18px 0;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#play{background:var(--green);color:white;min-width:88px}
+#seek{flex:1;accent-color:var(--green);cursor:pointer;min-width:120px;padding:0}
+#pos,.time,code,b{font:14px/1.6 Consolas,monospace}
+#pos{font-size:13px;min-width:185px;text-align:right}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,1fr);gap:18px}
+.box{min-width:0;overflow:hidden}
+.row{padding:15px;justify-content:space-between}
+.row input{flex:1;min-width:120px;width:160px}
+#list{overflow:auto;height:clamp(300px,53vh,650px)}
+.event{width:100%;border-radius:0;border:none;border-top:1px solid #edf1f3;padding:10px 16px;display:grid;grid-template-columns:82px 54px 76px minmax(0,1fr);align-items:center;text-align:left;gap:8px}
+.event[aria-current=true]{background:#e2f6f0;box-shadow:inset 4px 0 #088567;color:#085c49}
+.tag{font-size:12px;font-weight:600;display:inline-block;text-align:center;padding:3px 6px;border-radius:6px;background:#e6f6ee;color:#057052}
+.tx{color:#285795;background:#eaf2ff}.push{color:#974a10;background:#fff0dc}
+h2,h3,p{margin:0}h2{font-size:17px}h3{font-size:13px;color:var(--fade);margin:22px 0 6px}
+aside{padding:22px}#detail h2{margin:8px 0}
+code{display:block;overflow-wrap:anywhere;background:#122e3b;color:#b3eedb;border-radius:8px;padding:14px}
+#match{border:0;color:#046954;background:#edf9f6;text-align:left;width:100%}
+.note{color:var(--fade);font-size:13px;line-height:1.8;margin-top:16px}
+button:disabled{opacity:.45;cursor:default}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#list{height:34vh}#seek{order:6;flex-basis:100%}#pos{flex:1}.event{grid-template-columns:66px 42px 54px 1fr;padding:8px;gap:6px;font-size:13px}.time,b{font-size:12px}.logo{font-size:15px;gap:7px}.logo em{padding-left:7px;font-size:13px}.top a{font-size:12px}.controls{padding:10px;gap:6px}#tabs button{padding:10px 14px}.row{gap:6px;padding:10px}.row h2{width:100%}}
+.nav{display:flex;gap:22px;align-items:center}.nav a{padding:14px 0 10px;color:var(--fade);border-bottom:3px solid transparent}
+.nav [aria-current]{border-color:var(--green);color:var(--green);font-weight:650}
+main.wrap{padding-top:0}.nav{margin-bottom:16px}
+#step{max-width:100%;flex:1;min-width:165px}.result{padding:12px 14px;background:var(--wash);color:#075944;border-radius:8px;margin:16px 0 4px}
+.refused{background:#fff1df;color:#89451b}
+@media(max-width:850px){#step{flex-basis:100%}}
+</style>
+<header><div class="wrap top"><div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"><path d="M4 18v4m8-12v20m8-26v32m8-24v16m8-11v6"/></svg>OppoPods <em>真实协议回放</em></div><a href="index.html">机型总览 ↗</a></div></header>
+<main class="wrap">
+<nav class="nav"><a id="baseLink" href="replay.html">握手与状态</a><a id="ctrlLink" href="controls.html">控制与回读</a></nav>
+<div id="tabs" aria-label="选择样本"></div>
+<section class="box controls">
+<button id="play">▶ 播放</button><button id="prev" aria-label="上一帧">‹</button><button id="next" aria-label="下一帧">›</button>
+<select id="speed" aria-label="播放速度"><option value="0">逐帧 · 0.6 秒</option><option value="1">原速</option><option value="4">4 倍速</option><option value="16">16 倍速</option></select>
+<input type="range" min="0" value="0" id="seek" aria-label="回放位置"><span id="pos"></span>
+</section>
+<div class="grid">
+<section class="box">
+<div class="row"><h2>帧记录</h2><select id="step" aria-label="选择控制操作" hidden></select><input id="query" type="search" placeholder="搜索命令、状态或帧内容" aria-label="搜索"><select id="kind" aria-label="方向"><option value="">全部</option><option>请求</option><option>应答</option><option>推送</option></select></div>
+<div id="list"></div>
+</section>
+<aside class="box">
+<div id="detail"></div>
+<h3>样本说明</h3><p id="note"></p>
+</aside></div>
+<p class="note">2026-12-21　小米 15 · OppoPods 模块 RFCOMM 日志　/　时间从整段录制首帧算起，按 App 收到日志的间隔回放。仅保留筛选后的 OPOv1 应用帧，接收帧经模块重新编码。离线浏览不会向耳机发指令，时间差不能用来测无线延迟。</p>
+</main>
+<script>
+const data={{REPLAY}};
+const el=id=>document.getElementById(id);
+const controls=data[0].writes!==undefined;
+el(controls?'ctrlLink':'baseLink').setAttribute('aria-current','page');
+if(controls){document.title='OppoPods · 控制与回读';el('step').hidden=false}
+const fmt=ms=>(ms/1000).toFixed(3)+' s';
+const label=e=>e.dir==='TX'?'请求':parseInt(e.cmd,16)<0x8000?'推送':'应答';
+const tag=e=>'<span class="tag '+(e.dir==='TX'?'tx':label(e)==='推送'?'push':'')+'">'+label(e)+'</span>';
+let model,rows=[],at=0,timer;
+function pause(){clearTimeout(timer);timer=null;el('play').textContent='▶ 播放'}
+function select(i,scroll=true){
+ const list=el('list'), detail=el('detail');
+ list.children[at]?.removeAttribute('aria-current');
+ at=i;const e=rows[i];
+ el('play').disabled=el('seek').disabled=rows.length<2;
+ el('prev').disabled=!e||i===0;el('next').disabled=!e||i===rows.length-1;
+ el('seek').value=i;
+ if(!e){detail.textContent='没有匹配帧，请调整筛选条件。';el('pos').textContent='0 帧';return}
+ const btn=list.children[i];btn.setAttribute('aria-current','true');
+ if(scroll)list.scrollTop+=btn.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/3;
+ el('pos').textContent=fmt(e.ms)+'　'+(i+1)+' / '+rows.length+' 帧';
+ detail.innerHTML=tag(e)+'　'+e.dir+'　'+fmt(e.ms)+'<h2>'+e.summary+'</h2><b>0x'+e.cmd+' · SEQ '+e.seq+' · '+e.hex.length/2+' B</b><h3>OPOv1 应用帧</h3><code>'+e.hex.match(/../g).join(' ')+'</code>';
+ if(e.step){
+  const group=model.events.filter(v=>v.step===e.step);
+  const refused=group.some(v=>v.summary.startsWith('拒绝'));
+  const box=document.createElement('div');box.className='result'+(refused?' refused':'');
+  box.textContent=refused?'在盒时拒绝 0x0E，回读仍为关闭。':'写入成功，回读一致。';
+  const jump=document.createElement('button');
+  jump.textContent='查看此操作的 '+group.length+' 帧';jump.style.marginTop='10px';
+  jump.onclick=()=>{el('step').value=e.step;reset()};
+  detail.append(box,jump)
+ }
+ if(e.pair){
+  const k=document.createElement('button');k.id='match';
+  k.textContent='查看'+label(e.pair)+'　0x'+e.pair.cmd+'　'+e.pair.summary+' →';
+  k.onclick=()=>{pause();if(!rows.includes(e.pair))reset();select(rows.indexOf(e.pair))};
+  detail.insertAdjacentHTML('beforeend','<h3>同一组交互</h3>');detail.append(k);
+ }
+}
+function filter(){
+ pause();const q=el('query').value.trim().replace(/^0x/i,'').replace(/\s/g,'').toUpperCase();
+ const kind=el('kind').value;
+ const step=el('step').value;
+ rows=model.events.filter(e=>(!step||(step==='*'?!!e.step:e.step===step))&&(!kind||kind===label(e))&&[e.summary,e.cmd,e.hex].some(v=>v.replace(/\s/g,'').toUpperCase().includes(q)));
+ el('seek').max=Math.max(0,rows.length-1);
+ el('list').replaceChildren(...rows.map((e,i)=>{
+  const b=document.createElement('button');b.className='event';
+  b.innerHTML='<span class="time">'+fmt(e.ms)+'</span>'+tag(e)+'<b>0x'+e.cmd+'</b><span>'+e.summary+'</span>';
+  b.onclick=()=>{pause();select(i,false)};return b
+ }));
+ select(0)
+}
+function reset(){el('query').value=el('kind').value='';filter()}
+function choose(m){
+ model=m;Array.from(el('tabs').children).forEach((t,i)=>t.setAttribute('aria-pressed',data[i]===m));
+ if(controls){
+  el('step').replaceChildren(new Option('全部控制操作','*'),new Option('完整录制（含握手）',''));
+  for(const s of new Set(m.events.map(e=>e.step).filter(Boolean)))el('step').add(new Option(s,s));
+  el('note').textContent=m.pid==='067410'?'在盒时降噪和通透均被拒绝。双耳佩戴后，开启降噪会恢复深度，智能档另有轻度强度推送。空间音频使用 0x0422。':'Clip2 无主动降噪和头部跟踪入口。空间音效通过 0x0403 的 0x1B 子项开关。两款耳机的 EQ 编号与名称对应关系不同。';
+ }else el('note').textContent=m.pid==='067410'?'先录到一轮状态刷新，随后是合盖、重新握手和第二次合盖。两次都收到双耳离线和盒盖关闭。':'右耳取出后曾单独上报 100% 电量。用户合盖期间，左耳转为离线，盒盖位仍为开。右耳放回后恢复充电。';
+ reset()
+}
+function advance(){
+ if(at>=rows.length-1){pause();return}
+ const speed=+el('speed').value;
+ timer=setTimeout(()=>{select(at+1);advance()},speed?(rows[at+1].ms-rows[at].ms)/speed:600)
+}
+for(const m of data){
+ const pending=new Map();
+ for(const e of m.events){
+  const key=(parseInt(e.cmd,16)&32767)+'/'+e.seq;
+  if(e.dir==='TX')pending.set(key,e);
+  else if(label(e)==='应答'){e.pair=pending.get(key);e.pair.pair=e;pending.delete(key)}
+ }
+ const tab=document.createElement('button');
+ tab.innerHTML=m.name+'　'+m.events.length+' 帧<small>'+m.pid+'　固件 '+m.firmware+'　·　'+(controls?m.writes+' 次写入　'+(m.writes-m.rejected)+' 成功'+(m.rejected?'　'+m.rejected+' 预期拒绝':''):m.responses+' 组问答　'+m.notices+' 条推送')+'</small>';
+ tab.onclick=()=>choose(m);el('tabs').append(tab)
+}
+el('step').onchange=reset;
+el('kind').onchange=el('query').oninput=filter;
+el('prev').onclick=()=>{pause();select(at-1)};
+el('next').onclick=()=>{pause();select(at+1)};
+el('seek').oninput=()=>{pause();select(+el('seek').value)};
+el('speed').onchange=pause;
+el('play').onclick=()=>{if(timer){pause();return}if(at===rows.length-1)select(0);el('play').textContent='Ⅱ 暂停';advance()};
+choose(data[0])
+</script></html>
