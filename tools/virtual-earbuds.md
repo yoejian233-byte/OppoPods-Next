@@ -4,7 +4,7 @@
 
 已配置项目原生 Gradle 环境时可用 `python tools/virtual_earbuds.py --native`。Linux 默认走原生构建，需满足仓库的 Gradle JVM 和 Android SDK 配置。Python 要求 3.10 或更高，无第三方包。
 
-- 成功后打开 [离线报告](../outputs/virtual-earbuds/index.html)。搜索支持名称、六位产品编号和带 0x 前缀的编号。筛选器支持仅失败、固件门槛、SPP、资料来源和部分功能。固件选择器展示本次实际跑过的模拟数据，不会向耳机发送指令。
+- 成功后打开 本地的「离线报告」报告 `outputs/virtual-earbuds/index.html`。搜索支持名称、六位产品编号和带 0x 前缀的编号。筛选器支持仅失败、固件门槛、SPP、资料来源和部分功能。固件选择器展示本次实际跑过的模拟数据，不会向耳机发送指令。
 - 同目录 `results.csv` 用于表格筛选，`results.json` 包含每组版本的具体结果。若测试失败并产出报告，新报告在 `outputs/virtual-earbuds-failed/`。以命令退出状态为准，编译失败不会刷新报告。
 - 也可以在原生 Gradle 环境直接执行 `bash gradlew :app:testDebugUnitTest --tests 'moe.chenxy.oppopods.virtual.*Test' --rerun`。产物在 `app/build/reports/virtual-earbuds/`。常规单测包含该批次。单独修改 JSON 资产后用脚本强制重跑，避免复用 Gradle 缓存。
 
@@ -25,7 +25,7 @@
 
 ## X3 和 Clip2 实录回放
 
-同一脚本还会运行 `RecordedProtocolTest`。打开 [真实协议回放](../outputs/virtual-earbuds/replay.html) 或读取同目录的 `replay.json`。页面支持切换设备、筛选推送、按命令或帧内容搜索、跳转配对帧、逐帧和变速播放。各报告仅通过相对链接互通，所有数据已内嵌，直接用浏览器打开即可。运行和浏览均无需手机。
+同一脚本还会运行 `RecordedProtocolTest`。打开 本地的「真实协议回放」报告 `outputs/virtual-earbuds/replay.html` 或读取同目录的 `replay.json`。页面支持切换设备、筛选推送、按命令或帧内容搜索、跳转配对帧、逐帧和变速播放。各报告仅通过相对链接互通，所有数据已内嵌，直接用浏览器打开即可。运行和浏览均无需手机。
 
 - 真实输入在 `app/src/test/resources/virtual/x3-clip2.tsv`。首帧从 0 毫秒算起，列为相对时间、产品编号、方向、OPOv1 应用帧。时间取自 App 接收广播，TX 来自模块发送日志，RX 经模块重新编码。样本经过筛选，只覆盖本次录到的命令与固件，不用于计算链路延迟。
 - `RecordedLink` 通过内存传输接入 MelodySessionManager，关闭客户端自动握手，按录制的 TX 包发送并逐字节校验编码。按设备、命令和序号匹配真实响应，使用回调推进，不依赖睡眠。接收端另外经过 App 解析器和机型规则断言。重新协商 MTU 时重新建立对应会话，断开时检查未决请求。
@@ -35,7 +35,7 @@
 
 ## 实际控制写入与回读
 
-运行同一脚本后打开 [控制与回读](../outputs/virtual-earbuds/controls.html)。默认仅显示写入及其应答、相关推送和查询。下拉列表可选单次操作或完整录制。每个型号仅代表本次固件。`controls.json` 保存完整的本轮时间线，`step` 为所属操作。控制和握手是两段独立录制，各自从 0 计时。
+运行同一脚本后打开 本地的「控制与回读」报告 `outputs/virtual-earbuds/controls.html`。默认仅显示写入及其应答、相关推送和查询。下拉列表可选单次操作或完整录制。每个型号仅代表本次固件。`controls.json` 保存完整的本轮时间线，`step` 为所属操作。控制和握手是两段独立录制，各自从 0 计时。
 
 `RecordedControlTest` 读取 `x3-clip2-controls.tsv`，按录制顺序和逐字节两种方式经过内存链路。用 App 的机型降噪配置、协议构造函数和实际操作顺序检查 TX，关联每次写入的应答及后续专门查询，校验实际回读。推送可以早于应答。对 X3 智能降噪，实际强度推送单独处理。音质切换后的 MTU 协商会建立新会话。拒绝应答须与场景相符并且回读仍为关闭。故意修改一条 Clip2 EQ 回读的反例，检查成功应答无法掩盖错误状态。
 
@@ -72,4 +72,4 @@
 
 - 报告按「抗风噪」筛出 051412、052052，按「realme 动态音效」再包括 050C12。全部 7 款有独立的「realme Link 音效与降噪循环」检查，CSV 末列保留该结果。其他型号记为不适用。
 - `LinkAudioTest` 固定分组、固件门槛、写入权限和拒绝样例。`LinkAudioScenarios` 经内存会话检查音量增强、单段与三段写入、回读、负数范围、拒绝及模式隔离。虚拟三段按 3、1、2 顺序报告且各段范围不同。真实写入只使用对应设备本次回读的范围。
-- 这些命令属于配置模拟。贴合度测试仅校验能力门槛。MiLink 只允许新增加的专用抗风噪动作，不开放通用音效、开关控制权限。完整记录见 [增强功能报告](../outputs/OppoPods-realme-link-audio.md)。
+- 这些命令属于配置模拟。贴合度测试仅校验能力门槛。MiLink 只允许新增加的专用抗风噪动作，不开放通用音效、开关控制权限。对应型号可查阅[机型表](../docs/devices.md#realme)。
