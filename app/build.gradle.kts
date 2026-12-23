@@ -64,8 +64,8 @@ android {
         applicationId = "moe.chenxy.oppopods"
         minSdk = 35
         targetSdk = 36
-        versionCode = 34
-        versionName = "2.4.3"
+        versionCode = 35
+        versionName = "2.4.4"
         buildConfigField("String", "FEEDBACK_ORIGIN", "\"$feedbackOrigin\"")
         hostRevisions.forEach { (host, revision) ->
             manifestPlaceholders["runtime$host"] = "v1:$revision"

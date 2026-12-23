@@ -37,7 +37,12 @@ def inspect_payload(apk):
         require(not forbidden, f"Unwanted entries {forbidden}")
         for filename in ("device_models", "eq_mode_names", "eq_mode_names.en",
                          "heymelody_app_whitelist", "official_color_catalog"):
-            require(json.loads(z.read("assets/" + filename + ".json")), filename)
+            document = json.loads(z.read("assets/" + filename + ".json"))
+            require(document, filename)
+            if filename == "official_color_catalog":
+                require("sourceInventory" not in document, "Private catalog path in APK")
+            if filename == "heymelody_app_whitelist":
+                require("mail" not in document, "Unused vendor email in APK")
 
         def metadata(name):
             return z.read("META-INF/xposed/" + name).decode().splitlines()
@@ -97,6 +102,11 @@ def main():
             re.search(r"^(?:minSdkVersion|sdkVersion):'35'$", manifest, re.M), "Wrong manifest")
     require("application-debuggable" not in manifest and "application-testOnly" not in manifest,
             "Debug or test APK")
+    manifest_tree = run("aapt2", "dump", "xmltree", "--file", "AndroidManifest.xml")
+    require(re.search(r":allowBackup\(0x[0-9a-f]+\)=false\b", manifest_tree),
+            "Android Auto Backup must be disabled")
+    require(re.search(r":dataExtractionRules\(0x[0-9a-f]+\)=@0x[0-9a-f]+\b", manifest_tree),
+            "Data extraction rules are missing")
     libs = inspect_payload(args.apk)
     print(json.dumps(dict(version=args.version, code=args.code, certificate=pin, libraries=libs,
                           entry=ENTRY, scopes=PACKAGES, bytes=args.apk.stat().st_size,

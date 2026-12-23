@@ -9,7 +9,7 @@
 [![LSPosed API 101+](https://img.shields.io/badge/LSPosed-API%20101%2B-6745ad?style=flat-square)](https://github.com/LSPosed/LSPosed)
 [![GPL v3](https://img.shields.io/badge/License-GPLv3-3966ae?style=flat-square)](LICENSE)
 
-**[下载 v2.4.3 正式版 APK](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.3/OppoPods-2.4.3-release.apk)**　·　[最新版与更新记录](https://github.com/yoejian233-byte/OppoPods-Next/releases/latest)　·　[SHA-256](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.3/SHA256SUMS.txt)　·　[English](README_EN.md)
+**[下载 v2.4.4 正式版 APK](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.4/OppoPods-2.4.4-release.apk)**　·　[最新版与更新记录](https://github.com/yoejian233-byte/OppoPods-Next/releases/latest)　·　[SHA-256](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.4/SHA256SUMS.txt)　·　[English](README_EN.md)
 
 [查耳机型号与功能](docs/devices.md)　·　[查澎湃 OS 兼容性](docs/hyperos.md)　·　[提交问题](https://github.com/yoejian233-byte/OppoPods-Next/issues/new)
 

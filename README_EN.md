@@ -9,7 +9,7 @@
 [![LSPosed API 101+](https://img.shields.io/badge/LSPosed-API%20101%2B-6745ad?style=flat-square)](https://github.com/LSPosed/LSPosed)
 [![GPL v3](https://img.shields.io/badge/License-GPLv3-3966ae?style=flat-square)](LICENSE)
 
-**[Download v2.4.3 APK](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.3/OppoPods-2.4.3-release.apk)**　·　[Latest release](https://github.com/yoejian233-byte/OppoPods-Next/releases/latest)　·　[SHA-256](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.3/SHA256SUMS.txt)　·　[简体中文](README.md)
+**[Download v2.4.4 APK](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.4/OppoPods-2.4.4-release.apk)**　·　[Latest release](https://github.com/yoejian233-byte/OppoPods-Next/releases/latest)　·　[SHA-256](https://github.com/yoejian233-byte/OppoPods-Next/releases/download/v2.4.4/SHA256SUMS.txt)　·　[简体中文](README.md)
 
 [Device catalog](docs/devices.md)　·　[HyperOS compatibility](docs/hyperos.md)　·　[Report an issue](https://github.com/yoejian233-byte/OppoPods-Next/issues/new)
 
